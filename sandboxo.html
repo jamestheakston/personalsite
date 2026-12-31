@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandboxo: virtual machines for Windows</title>
+<meta name="description" content="Sandboxo is a lightweight, easy-to-use virtual machine manager for Windows, built on QEMU. Free from the Microsoft Store.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef2ff;--ink:#141a3d;--card:#fff;--blue:#3346e8;--sun:#ffc83d}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:1.1rem/1.6 'Bricolage Grotesque',system-ui,sans-serif}
+header,main,footer{max-width:64rem;margin:auto;padding:1.25rem}
+header{display:flex;justify-content:space-between;font-weight:800;font-size:1.4rem}
+a{color:var(--blue)}
+h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1;letter-spacing:-.02em;margin:2rem 0 1rem}
+h2{font-size:2rem;line-height:1.2;margin-bottom:1rem}
+p{max-width:36rem}
+section{padding:3rem 0}
+.badge{display:inline-block;background:#fff;border-radius:.6rem;padding:.4rem;margin-top:1.5rem;line-height:0}
+.win{border:3px solid var(--ink);border-radius:.8rem;background:var(--card);overflow:hidden}
+.bar{border-bottom:3px solid var(--ink);padding:.3rem .8rem;font-size:.9rem;display:flex;justify-content:space-between}
+.body{padding:clamp(.8rem,4vw,2rem)}
+.win .win{background:var(--blue)}
+.win .win .bar{background:var(--card)}
+.win .win .win{background:var(--sun);color:#141a3d}
+.win .win .win .bar{color:var(--ink)}
+.win .win .win .body{font-weight:800;text-align:center}
+ul{list-style:none;padding:0;display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+li{border-top:3px solid var(--ink);padding-top:.8rem}
+.ratings{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:1rem}
+.ratings span{background:var(--card);border:2px solid var(--ink);border-radius:.5rem;padding:.4rem 1rem;font-weight:800}
+footer{font-size:.95rem}
+details{border-bottom:2px solid var(--ink);padding:.8rem 0}
+summary{cursor:pointer;font-weight:800}
+ol{padding-left:1.4rem}ol li{border:0;padding:0;margin-bottom:.8rem}
+</style>
+</head>
+<body>
+<header><span>Sandboxo</span><a href="#download">Download</a></header>
+<main>
+<h1>A computer inside your computer</h1>
+<p>Sandboxo is a lightweight, easy-to-use virtual machine manager for Windows. Create and manage virtual machines without complex configuration.</p>
+<a class="badge" href="https://get.microsoft.com/installer/download/9nqp70h1vp01?referrer=appbadge" target="_self"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Download Sandboxo from Microsoft"></a>
+
+<section aria-label="How a virtual machine fits inside your PC">
+ <div class="win"><div class="bar"><span>Your Windows PC</span><span aria-hidden="true">– □ ×</span></div><div class="body">
+  <div class="win"><div class="bar"><span>Sandboxo</span><span aria-hidden="true">– □ ×</span></div><div class="body">
+   <div class="win"><div class="bar"><span>Virtual machine</span><span aria-hidden="true">– □ ×</span></div><div class="body">Another computer, in a window</div></div>
+  </div></div>
+ </div></div>
+</section>
+
+<section>
+<h2>Why Sandboxo</h2>
+<ul>
+<li><strong>Simple to set up.</strong> Make a virtual machine without wrestling with complicated settings.</li>
+<li><strong>Clean and modern.</strong> Manage your machines from one tidy, lightweight interface.</li>
+<li><strong>Built on QEMU.</strong> Underneath is QEMU, the well-known open-source emulator and virtualiser.</li>
+</ul>
+</section>
+
+<section>
+<h2>What is a virtual machine?</h2>
+<p>It’s a computer made of software. It runs in a window on your PC, with its own operating system, kept separate from your everyday Windows setup.</p>
+</section>
+
+<section>
+<h2>How to get started</h2>
+<ol>
+<li>Install Sandboxo from the Microsoft Store.</li>
+<li>Have an installer image ready for the operating system you want to try.</li>
+<li>Create a virtual machine, start it and install the system inside.</li>
+</ol>
+</section>
+
+<section>
+<h2>Ideas for using it</h2>
+<ul>
+<li><strong>Try another system.</strong> Explore a Linux distribution without replacing Windows.</li>
+<li><strong>Learn.</strong> Practise installing and setting up an operating system.</li>
+<li><strong>Experiment.</strong> Test changes in a separate machine before making them on your own.</li>
+</ul>
+</section>
+
+<section>
+<h2>Questions</h2>
+<details><summary>Is Sandboxo free?</summary><p>Yes, it’s a free download from the Microsoft Store.</p></details>
+<details><summary>Does it include an operating system?</summary><p>Plan to bring your own installer image, and a licence if that system needs one.</p></details>
+<details><summary>Is a virtual machine completely safe?</summary><p>No. It adds separation, but don’t rely on it alone to open files you know are dangerous.</p></details>
+</section>
+
+<section>
+<h2>Age rating</h2>
+<div class="ratings"><span>PEGI 3</span><span>ESRB Everyone</span></div>
+<p>Rated PEGI 3 in Europe and the UK, and Everyone in the United States.</p>
+</section>
+
+<section id="download">
+<h2>Get Sandboxo for Windows</h2>
+<p>Free from the Microsoft Store. You can also <a href="https://apps.microsoft.com/detail/9nqp70h1vp01?hl=en-GB&amp;gl=GB">view the store listing</a>.</p>
+<a class="badge" href="https://get.microsoft.com/installer/download/9nqp70h1vp01?referrer=appbadge" target="_self"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Download Sandboxo from Microsoft"></a>
+</section>
+</main>
+<footer>Official website of Sandboxo</footer>
+</body>
+</html>
