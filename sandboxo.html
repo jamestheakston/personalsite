@@ -6,35 +6,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sandboxo: virtual machines for Windows</title>
 <meta name="description" content="Sandboxo is a lightweight, easy-to-use virtual machine manager for Windows, built on QEMU. Free from the Microsoft Store.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#eef2ff;--ink:#141a3d;--card:#fff;--blue:#3346e8;--sun:#ffc83d}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:1.1rem/1.6 'Bricolage Grotesque',system-ui,sans-serif}
-header,main,footer{max-width:64rem;margin:auto;padding:1.25rem}
-header{display:flex;justify-content:space-between;font-weight:800;font-size:1.4rem}
-a{color:var(--blue)}
-h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1;letter-spacing:-.02em;margin:2rem 0 1rem}
-h2{font-size:2rem;line-height:1.2;margin-bottom:1rem}
-p{max-width:36rem}
-section{padding:3rem 0}
-.badge{display:inline-block;background:#fff;border-radius:.6rem;padding:.4rem;margin-top:1.5rem;line-height:0}
-.win{border:3px solid var(--ink);border-radius:.8rem;background:var(--card);overflow:hidden}
-.bar{border-bottom:3px solid var(--ink);padding:.3rem .8rem;font-size:.9rem;display:flex;justify-content:space-between}
-.body{padding:clamp(.8rem,4vw,2rem)}
-.win .win{background:var(--blue)}
-.win .win .bar{background:var(--card)}
-.win .win .win{background:var(--sun);color:#141a3d}
-.win .win .win .bar{color:var(--ink)}
-.win .win .win .body{font-weight:800;text-align:center}
-ul{list-style:none;padding:0;display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
-li{border-top:3px solid var(--ink);padding-top:.8rem}
-.ratings{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:1rem}
-.ratings span{background:var(--card);border:2px solid var(--ink);border-radius:.5rem;padding:.4rem 1rem;font-weight:800}
-footer{font-size:.95rem}
-details{border-bottom:2px solid var(--ink);padding:.8rem 0}
-summary{cursor:pointer;font-weight:800}
-ol{padding-left:1.4rem}ol li{border:0;padding:0;margin-bottom:.8rem}
+:root { color-scheme: light; --ink:#17202e; --muted:#5d6778; --line:#dce1ea; --accent:#2f5bea; }
+* { box-sizing: border-box; margin: 0; }
+body {
+  min-height: 100vh; color: var(--ink);
+  font-family: Manrope, system-ui, sans-serif; font-size: 1.1rem; line-height: 1.6;
+  background: #f5f7fb radial-gradient(#d5dbe7 1px, transparent 1px) 0 0 / 22px 22px;
+}
+header, main, footer { max-width: 64rem; margin: auto; padding: 1.25rem; }
+header { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.4rem; }
+a { color: var(--accent); text-decoration: none; font-weight: 600; }
+a:hover { text-decoration: underline; }
+h1 { font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1; letter-spacing: -0.02em; margin: 2rem 0 1rem; font-weight: 700; }
+h2 { font-size: 2rem; line-height: 1.2; margin-bottom: 1rem; font-weight: 600; }
+p { max-width: 36rem; }
+section { padding: 3rem 0; }
+.badge { display: inline-block; background: #fff; border-radius: 10px; padding: 0.4rem; margin-top: 1.5rem; line-height: 0; border: 1px solid var(--line); }
+.badge:hover { background: #f5f7fb; }
+.win { border: 2px solid var(--line); border-radius: 16px; background: #fff; overflow: hidden; }
+.bar { border-bottom: 1px solid var(--line); padding: 0.5rem 1rem; font-size: 0.9rem; display: flex; justify-content: space-between; color: var(--muted); }
+.body { padding: clamp(1rem, 4vw, 2rem); }
+.win .win { background: #f5f7fb; border-color: var(--line); }
+.win .win .bar { background: #fff; }
+.win .win .win { background: #e8edf5; color: var(--ink); }
+.win .win .win .bar { color: var(--muted); }
+.win .win .win .body { font-weight: 600; text-align: center; }
+ul { list-style: none; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+li { border-top: 1px solid var(--line); padding-top: 0.8rem; }
+.ratings { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+.ratings span { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 0.4rem 1rem; font-weight: 600; }
+footer { font-size: 0.95rem; color: var(--muted); text-align: center; }
+footer p { display: flex; justify-content: center; gap: 18px; margin-top: 10px; }
+details { border-bottom: 1px solid var(--line); padding: 0.8rem 0; }
+summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+summary:hover { color: var(--accent); }
+ol { padding-left: 1.4rem; }
+ol li { border: 0; padding: 0; margin-bottom: 0.8rem; }
+strong { font-weight: 600; }
 </style>
 </head>
 <body>
@@ -103,6 +113,9 @@ ol{padding-left:1.4rem}ol li{border:0;padding:0;margin-bottom:.8rem}
 <a class="badge" href="https://get.microsoft.com/installer/download/9nqp70h1vp01?referrer=appbadge" target="_self"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Download Sandboxo from Microsoft"></a>
 </section>
 </main>
-<footer>Official website of Sandboxo</footer>
+<footer>
+  Official website of Sandboxo
+  <p><a href="sandboxo/terms.html">Terms</a> · <a href="sandboxo/privacy.html">Privacy</a></p>
+</footer>
 </body>
 </html>

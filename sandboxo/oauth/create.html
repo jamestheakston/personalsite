@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create account · Sandboxo Desktop</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light; --ink:#17202e; --muted:#5d6778; --line:#dce1ea; --accent:#2f5bea; }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh; display: grid; place-items: center; padding: 24px;
+    font-family: Manrope, system-ui, sans-serif; color: var(--ink);
+    background: #f5f7fb radial-gradient(#d5dbe7 1px, transparent 1px) 0 0 / 22px 22px;
+  }
+  main { width: 100%; max-width: 400px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 40px 32px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; margin-bottom: 28px; }
+  .mark { width: 32px; height: 32px; object-fit: contain; }
+  h1 { font-size: 18px; font-weight: 600; line-height: 1.5; margin-bottom: 28px; text-wrap: balance; }
+  label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .field { position: relative; margin-bottom: 18px; }
+  input[type=email], input[type=password], input[type=text] {
+    width: 100%; height: 46px; padding: 0 14px; font: inherit; font-size: 16px; color: var(--ink);
+    border: 1px solid var(--line); border-radius: 10px; background: #fff;
+  }
+  #code {
+    font-family: 'Courier New', monospace;
+    text-align: center;
+    letter-spacing: 4px;
+    font-size: 20px;
+  }
+  input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid #a9bcf8; outline-offset: 1px; }
+  a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  a:hover { text-decoration: underline; }
+  .submit { width: 100%; height: 46px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font: 600 15px Manrope, system-ui, sans-serif; cursor: pointer; }
+  .submit:hover { background: #2449c4; }
+  #status { min-height: 20px; margin-top: 12px; font-size: 14px; text-align: center; color: var(--muted); }
+  .signup { text-align: center; font-size: 14px; color: var(--muted); margin-top: 12px; }
+  .nw { white-space: nowrap; }
+  .check { width: 1em; height: 1em; vertical-align: -0.15em; }
+  .gh { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 44px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: 600 14px Manrope, system-ui, sans-serif; cursor: pointer; }
+  .gh:hover { background: #f5f7fb; }
+  .or { display: flex; align-items: center; gap: 12px; margin: 16px 0; font-size: 13px; color: var(--muted); }
+  .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .info { margin-bottom: 24px; padding: 16px; background: #f5f7fb; border-radius: 10px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .info h3 { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+  .info ul { padding-left: 20px; margin: 8px 0; }
+  .info li { margin-bottom: 4px; }
+  footer { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); text-align: center; font-size: 13px; }
+  footer a { color: var(--muted); font-weight: 500; }
+  footer p { display: flex; justify-content: center; gap: 18px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img class="mark" src="../../assets/sandboxo/sandboxo.png" alt="Sandboxo"> Sandboxo</div>
+  <h1>Create your<br><span class="nw">Sandboxo ID</span></h1>
+  <div class="info">
+    <h3>Why create a Sandboxo ID?</h3>
+    <ul>
+      <li>Sync your virtual machines across devices</li>
+      <li>Access premium features and updates</li>
+      <li>Backup and restore your VM configurations</li>
+      <li>Join the Sandboxo community</li>
+    </ul>
+    <p style="margin-top: 12px; margin-bottom: 0;">Your account is free and GDPR compliant. Learn more in our <a href="../privacy.html">Privacy Policy</a>.</p>
+  </div>
+  <button type="button" class="gh" id="github"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> Continue with GitHub</button>
+  <p class="or">or</p>
+  <form id="signup">
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" autocomplete="email" placeholder="you@example.com" required>
+    </div>
+    <button class="submit" type="submit">Send code</button>
+  </form>
+  <form id="verify" style="display: none;">
+    <div class="field">
+      <label for="code">Enter code</label>
+      <input type="text" id="code" autocomplete="one-time-code" placeholder="123456" required>
+    </div>
+    <button class="submit" type="submit">Verify</button>
+  </form>
+  <p id="status" role="status"></p>
+  <p class="signup">Already have a Sandboxo ID? <a href="continue.html">Sign in</a></p>
+  <footer>
+    <a href="sandboxo://canceloauth">Cancel and return to Sandboxo Desktop</a>
+    <p><a href="../terms.html">Terms</a><a href="../privacy.html">Privacy</a></p>
+  </footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const statusEl = document.getElementById('status');
+  const setStatus = (msg) => statusEl.textContent = msg;
+
+  // Initialize Supabase client with unique variable name
+  const supabaseAuthClient = supabase.createClient(
+    'https://tpbaewarbrktykydoolp.supabase.co',
+    'sb_publishable_Wd1eA63QUmNnll6KuAff0g_TRTHUl2a'
+  );
+
+  // GitHub OAuth sign-up
+  document.getElementById('github').addEventListener('click', async () => {
+    setStatus('Connecting to GitHub...');
+    try {
+      const { error } = await supabaseAuthClient.auth.signInWithOAuth({
+        provider: 'github',
+        options: {
+          redirectTo: window.location.href
+        }
+      });
+      if (error) throw error;
+    } catch (err) {
+      setStatus('Error: ' + err.message);
+    }
+  });
+
+  // Email sign-up
+  document.getElementById('signup').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('email').value;
+    setStatus('Sending code...');
+    try {
+      const { error } = await supabaseAuthClient.auth.signInWithOtp({
+        email: email
+      });
+      if (error) throw error;
+      setStatus('Code sent! Check your email.');
+      document.getElementById('signup').style.display = 'none';
+      document.getElementById('verify').style.display = 'block';
+    } catch (err) {
+      setStatus('Error: ' + err.message);
+    }
+  });
+
+  // Verify code
+  document.getElementById('verify').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('email').value;
+    const code = document.getElementById('code').value;
+    setStatus('Verifying...');
+    try {
+      const { error } = await supabaseAuthClient.auth.verifyOtp({
+        email: email,
+        token: code,
+        type: 'email'
+      });
+      if (error) throw error;
+      setStatus('Verified! Redirecting...');
+      if (window.location.protocol === 'sandboxo:') {
+        window.location.href = 'sandboxo://authsuccess';
+      }
+    } catch (err) {
+      setStatus('Error: ' + err.message);
+    }
+  });
+
+  // Check for existing session or OAuth callback
+  (async () => {
+    const { data: { session } } = await supabaseAuthClient.auth.getSession();
+    if (session) {
+      setStatus('Signed in successfully! Redirecting...');
+      // Send message back to the desktop app
+      if (window.location.protocol === 'sandboxo:') {
+        window.location.href = 'sandboxo://authsuccess?token=' + session.access_token;
+      }
+    }
+
+    // Handle OAuth redirect
+    const hashParams = new URLSearchParams(window.location.hash.substring(1));
+    const accessToken = hashParams.get('access_token');
+    if (accessToken) {
+      setStatus('Authentication successful! Redirecting...');
+      if (window.location.protocol === 'sandboxo:') {
+        window.location.href = 'sandboxo://authsuccess?token=' + accessToken;
+      }
+    }
+  })();
+</script>
+</body>
+</html>
