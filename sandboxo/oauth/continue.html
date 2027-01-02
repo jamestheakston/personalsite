@@ -46,6 +46,44 @@
   .session-container .brand {
     margin-bottom: 28px;
   }
+  .session-container h2 {
+    position: relative;
+  }
+  .session-container .badge {
+    border: 0;
+    padding: 0;
+    background: none;
+    font: inherit;
+    line-height: 1;
+    cursor: help;
+  }
+  .session-container .tip {
+    position: absolute;
+    left: 0;
+    top: 3.2em;
+    z-index: 1;
+    width: max-content;
+    max-width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #17202e;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.7;
+    white-space: normal;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .15s;
+  }
+  .session-container .tip > * {
+    display: block;
+  }
+  .session-container .badge:hover + .tip, .session-container .badge:focus + .tip, .session-container .tip:hover,
+  .session-container .badge[aria-describedby="tip2"]:hover + .tip, .session-container .badge[aria-describedby="tip2"]:focus + .tip, .session-container #tip2:hover {
+    visibility: visible;
+    opacity: 1;
+  }
   .profile-icon {
     width: 64px;
     height: 64px;
@@ -190,7 +228,7 @@
     </svg>
   </div>
   <div class="session-info">
-    <h2>Continue to Sandboxo Desktop</h2>
+    <h2>Continue to<br><span class="nw">Sandboxo Desktop <button type="button" class="badge" aria-label="Verified app details" aria-describedby="tip2"><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2f5bea"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="tip" role="tooltip" id="tip2"><strong>Sandboxo Desktop</strong><span>Origin: oauth.sandboxo.handler</span><span>Origin OS: <span id="os2">Unknown</span></span><span>App Version: 1.2.0.0</span></span></span></h2>
     <p id="sessionEmail">user@example.com</p>
   </div>
   <div class="session-actions">
@@ -331,19 +369,23 @@
 
   // Fill in the visitor's operating system and version, as far as the browser reports it.
   (async () => {
-    const ua = navigator.userAgent, el = document.getElementById('os');
+    const ua = navigator.userAgent;
+    const els = document.querySelectorAll('#os, #os2');
     let m;
-    if ((m = ua.match(/Android ([\d.]+)/))) el.textContent = 'Android ' + m[1];
-    else if ((m = ua.match(/(?:iPhone|CPU) OS ([\d_]+)/))) el.textContent = 'iOS ' + m[1].replace(/_/g, '.');
-    else if (/Windows/.test(ua)) el.textContent = 'Windows 10 or 11';
-    else if (/Mac OS X/.test(ua)) el.textContent = 'macOS';
-    else if (/CrOS/.test(ua)) el.textContent = 'ChromeOS';
-    else if (/Linux/.test(ua)) el.textContent = 'Linux';
+    let osText = 'Unknown';
+    if ((m = ua.match(/Android ([\d.]+)/))) osText = 'Android ' + m[1];
+    else if ((m = ua.match(/(?:iPhone|CPU) OS ([\d_]+)/))) osText = 'iOS ' + m[1].replace(/_/g, '.');
+    else if (/Windows/.test(ua)) osText = 'Windows 10 or 11';
+    else if (/Mac OS X/.test(ua)) osText = 'macOS';
+    else if (/CrOS/.test(ua)) osText = 'ChromeOS';
+    else if (/Linux/.test(ua)) osText = 'Linux';
+    els.forEach(el => el.textContent = osText);
     try {
       const d = await navigator.userAgentData.getHighEntropyValues(['platformVersion']);
       const major = parseInt(d.platformVersion, 10);
-      if (d.platform === 'Windows' && major > 0) el.textContent = 'Windows ' + (major >= 13 ? '11' : '10');
-      if (d.platform === 'macOS' && d.platformVersion) el.textContent = 'macOS ' + d.platformVersion;
+      if (d.platform === 'Windows' && major > 0) osText = 'Windows ' + (major >= 13 ? '11' : '10');
+      if (d.platform === 'macOS' && d.platformVersion) osText = 'macOS ' + d.platformVersion;
+      els.forEach(el => el.textContent = osText);
     } catch (e) { /* not supported in this browser */ }
   })();
 </script>
