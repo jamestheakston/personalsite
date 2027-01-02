@@ -14,6 +14,22 @@
     background: #f5f7fb radial-gradient(#d5dbe7 1px, transparent 1px) 0 0 / 22px 22px;
   }
   main { width: 100%; max-width: 400px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 40px 32px; }
+  .redirect-container {
+    display: none;
+    width: 100%;
+    max-width: 400px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    text-align: center;
+    padding: 40px 32px;
+  }
+  .redirect-container.active {
+    display: block;
+  }
+  main.hidden {
+    display: none;
+  }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; margin-bottom: 28px; }
   .mark { width: 32px; height: 32px; object-fit: contain; }
   h1 { font-size: 18px; font-weight: 600; line-height: 1.5; margin-bottom: 28px; text-wrap: balance; }
@@ -101,16 +117,36 @@
     <p><a href="../terms.html">Terms</a><a href="../privacy.html">Privacy</a></p>
   </footer>
 </main>
+<div class="redirect-container" id="redirectContainer">
+  <div class="spinner" style="display: block;"></div>
+  <p style="margin-top: 16px; font-size: 14px; color: var(--muted);">Redirecting...</p>
+  <div class="redirect-message" style="display: none; margin-top: 24px;" id="redirectFallback">
+    <p>Please close this window</p>
+    <a href="sandboxo://authsuccess" class="submit" style="display: inline-block; width: auto; padding: 0 24px;">Click here if not redirected</a>
+  </div>
+</div>
+</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const statusEl = document.getElementById('status');
   const spinnerEl = document.getElementById('spinner');
   const redirectMessageEl = document.getElementById('redirectMessage');
+  const mainEl = document.querySelector('main');
+  const redirectContainerEl = document.getElementById('redirectContainer');
+  const redirectFallbackEl = document.getElementById('redirectFallback');
   const setStatus = (msg) => statusEl.textContent = msg;
   const showSpinner = () => spinnerEl.style.display = 'block';
   const hideSpinner = () => spinnerEl.style.display = 'none';
   const showRedirectMessage = () => redirectMessageEl.style.display = 'block';
   const hideRedirectMessage = () => redirectMessageEl.style.display = 'none';
+  const showRedirectContainer = () => {
+    mainEl.classList.add('hidden');
+    redirectContainerEl.classList.add('active');
+  };
+  const showRedirectFallback = () => {
+    document.querySelector('#redirectContainer .spinner').style.display = 'none';
+    redirectFallbackEl.style.display = 'block';
+  };
 
   // Initialize Supabase client with unique variable name
   const supabaseAuthClient = supabase.createClient(
@@ -143,13 +179,11 @@
         password: password
       });
       if (error) throw error;
-      setStatus('Signed in! Redirecting...');
-      showSpinner();
+      showRedirectContainer();
       window.location.href = 'sandboxo://authsuccess';
       // Show fallback message if redirect doesn't work
       setTimeout(() => {
-        hideSpinner();
-        showRedirectMessage();
+        showRedirectFallback();
       }, 2000);
     } catch (err) {
       setStatus('Error: ' + err.message);
@@ -160,14 +194,12 @@
   (async () => {
     const { data: { session } } = await supabaseAuthClient.auth.getSession();
     if (session) {
-      setStatus('Signed in successfully! Redirecting...');
-      showSpinner();
+      showRedirectContainer();
       // Send message back to the desktop app
       window.location.href = 'sandboxo://authsuccess?token=' + session.access_token;
       // Show fallback message if redirect doesn't work
       setTimeout(() => {
-        hideSpinner();
-        showRedirectMessage();
+        showRedirectFallback();
       }, 2000);
     }
 
@@ -175,13 +207,11 @@
     const hashParams = new URLSearchParams(window.location.hash.substring(1));
     const accessToken = hashParams.get('access_token');
     if (accessToken) {
-      setStatus('Authentication successful! Redirecting...');
-      showSpinner();
+      showRedirectContainer();
       window.location.href = 'sandboxo://authsuccess?token=' + accessToken;
       // Show fallback message if redirect doesn't work
       setTimeout(() => {
-        hideSpinner();
-        showRedirectMessage();
+        showRedirectFallback();
       }, 2000);
     }
   })();
