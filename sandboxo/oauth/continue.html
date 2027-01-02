@@ -289,6 +289,10 @@
   document.getElementById('btnNo').addEventListener('click', async () => {
     await supabaseAuthClient.auth.signOut();
     hideSessionContainer();
+    // Clear email field for account switching
+    document.getElementById('email').value = '';
+    document.getElementById('password').value = '';
+    setStatus('');
   });
 
   // Check for existing session or OAuth callback
