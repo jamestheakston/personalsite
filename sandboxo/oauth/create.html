@@ -107,12 +107,19 @@
   document.getElementById('signup').addEventListener('submit', async (e) => {
     e.preventDefault();
     const email = document.getElementById('email').value;
-    setStatus('Sending code...');
+    setStatus('Checking email...');
     try {
-      const { error } = await supabaseAuthClient.auth.signInWithOtp({
-        email: email
+      const { error } = await supabaseAuthClient.auth.signUp({
+        email: email,
+        password: 'temp_password_' + Math.random().toString(36).slice(-10)
       });
-      if (error) throw error;
+      if (error) {
+        if (error.message.includes('already registered') || error.message.includes('already been registered')) {
+          setStatus('An account with this email already exists. <a href="continue.html">Sign in instead</a>');
+          return;
+        }
+        throw error;
+      }
       setStatus('Code sent! Check your email.');
       document.getElementById('signup').style.display = 'none';
       document.getElementById('verify').style.display = 'block';
@@ -131,7 +138,7 @@
       const { error } = await supabaseAuthClient.auth.verifyOtp({
         email: email,
         token: code,
-        type: 'email'
+        type: 'signup'
       });
       if (error) throw error;
       setStatus('Verified! Please create a password.');
