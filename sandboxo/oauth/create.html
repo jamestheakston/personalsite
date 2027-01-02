@@ -172,10 +172,12 @@
         password: password
       });
       if (error) throw error;
-      setStatus('Account created! Redirecting...');
-      if (window.location.protocol === 'sandboxo:') {
-        window.location.href = 'sandboxo://authsuccess';
-      }
+      setStatus('Account created! Redirecting to sign in...');
+      // Sign out and redirect to login page
+      await supabaseAuthClient.auth.signOut();
+      setTimeout(() => {
+        window.location.href = 'continue.html';
+      }, 1500);
     } catch (err) {
       setStatus('Error: ' + err.message);
     }
