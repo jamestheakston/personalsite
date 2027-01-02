@@ -37,6 +37,9 @@
   .session-container.active {
     display: block;
   }
+  .session-container .brand {
+    margin-bottom: 28px;
+  }
   .profile-icon {
     width: 64px;
     height: 64px;
@@ -174,6 +177,7 @@
   </footer>
 </main>
 <div class="session-container" id="sessionContainer">
+  <div class="brand"><img class="mark" src="../../assets/sandboxo/sandboxo.png" alt="Sandboxo"> Sandboxo</div>
   <div class="profile-icon" id="profileIcon">
     <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
       <polyline points="20 6 9 17 4 12"></polyline>
@@ -187,6 +191,10 @@
     <button class="btn-secondary" id="btnNo">No</button>
     <button class="btn-primary" id="btnYes">Yes</button>
   </div>
+  <footer>
+    <a href="sandboxo://canceloauth">Cancel and return to Sandboxo Desktop</a>
+    <p><a href="../terms.html">Terms</a><a href="../privacy.html">Privacy</a></p>
+  </footer>
 </div>
 <div class="redirect-container" id="redirectContainer">
   <div class="spinner" style="display: block;"></div>
