@@ -30,6 +30,62 @@
   main.hidden {
     display: none;
   }
+  .session-container {
+    display: none;
+    text-align: center;
+  }
+  .session-container.active {
+    display: block;
+  }
+  .profile-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+  }
+  .session-info {
+    margin-bottom: 24px;
+  }
+  .session-info h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .session-info p {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .session-actions {
+    display: flex;
+    gap: 12px;
+  }
+  .session-actions button {
+    flex: 1;
+    height: 46px;
+    border: 0;
+    border-radius: 10px;
+    font: 600 15px Manrope, system-ui, sans-serif;
+    cursor: pointer;
+  }
+  .session-actions .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .session-actions .btn-primary:hover {
+    background: #2449c4;
+  }
+  .session-actions .btn-secondary {
+    background: #f5f7fb;
+    color: var(--ink);
+  }
+  .session-actions .btn-secondary:hover {
+    background: #e8ecf5;
+  }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; margin-bottom: 28px; }
   .mark { width: 32px; height: 32px; object-fit: contain; }
   h1 { font-size: 18px; font-weight: 600; line-height: 1.5; margin-bottom: 28px; text-wrap: balance; }
@@ -117,6 +173,21 @@
     <p><a href="../terms.html">Terms</a><a href="../privacy.html">Privacy</a></p>
   </footer>
 </main>
+<div class="session-container" id="sessionContainer">
+  <div class="profile-icon" id="profileIcon">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+  </div>
+  <div class="session-info">
+    <h2>Continue to Sandboxo Desktop</h2>
+    <p id="sessionEmail">user@example.com</p>
+  </div>
+  <div class="session-actions">
+    <button class="btn-secondary" id="btnNo">No</button>
+    <button class="btn-primary" id="btnYes">Yes</button>
+  </div>
+</div>
 <div class="redirect-container" id="redirectContainer">
   <div class="spinner" style="display: block;"></div>
   <p style="margin-top: 16px; font-size: 14px; color: var(--muted);">Redirecting...</p>
@@ -134,6 +205,9 @@
   const mainEl = document.querySelector('main');
   const redirectContainerEl = document.getElementById('redirectContainer');
   const redirectFallbackEl = document.getElementById('redirectFallback');
+  const sessionContainerEl = document.getElementById('sessionContainer');
+  const profileIconEl = document.getElementById('profileIcon');
+  const sessionEmailEl = document.getElementById('sessionEmail');
   const setStatus = (msg) => statusEl.textContent = msg;
   const showSpinner = () => spinnerEl.style.display = 'block';
   const hideSpinner = () => spinnerEl.style.display = 'none';
@@ -141,11 +215,21 @@
   const hideRedirectMessage = () => redirectMessageEl.style.display = 'none';
   const showRedirectContainer = () => {
     mainEl.classList.add('hidden');
+    sessionContainerEl.classList.remove('active');
     redirectContainerEl.classList.add('active');
   };
   const showRedirectFallback = () => {
     document.querySelector('#redirectContainer .spinner').style.display = 'none';
     redirectFallbackEl.style.display = 'block';
+  };
+  const showSessionContainer = (email) => {
+    mainEl.classList.add('hidden');
+    sessionContainerEl.classList.add('active');
+    sessionEmailEl.textContent = email;
+  };
+  const hideSessionContainer = () => {
+    mainEl.classList.remove('hidden');
+    sessionContainerEl.classList.remove('active');
   };
 
   // Initialize Supabase client with unique variable name
@@ -190,17 +274,28 @@
     }
   });
 
+  // Handle session confirmation buttons
+  document.getElementById('btnYes').addEventListener('click', async () => {
+    const { data: { session } } = await supabaseAuthClient.auth.getSession();
+    if (session) {
+      showRedirectContainer();
+      window.location.href = 'sandboxo://authsuccess?token=' + session.access_token;
+      setTimeout(() => {
+        showRedirectFallback();
+      }, 2000);
+    }
+  });
+
+  document.getElementById('btnNo').addEventListener('click', async () => {
+    await supabaseAuthClient.auth.signOut();
+    hideSessionContainer();
+  });
+
   // Check for existing session or OAuth callback
   (async () => {
     const { data: { session } } = await supabaseAuthClient.auth.getSession();
     if (session) {
-      showRedirectContainer();
-      // Send message back to the desktop app
-      window.location.href = 'sandboxo://authsuccess?token=' + session.access_token;
-      // Show fallback message if redirect doesn't work
-      setTimeout(() => {
-        showRedirectFallback();
-      }, 2000);
+      showSessionContainer(session.user.email);
     }
 
     // Handle OAuth redirect
